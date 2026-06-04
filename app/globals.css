@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-green: #1f6b3a;
+  --brand-green-dark: #144d28;
+  --brand-green-darker: #0f3a1e;
+  --brand-cream: #ede4c8;
+  --brand-cream-soft: #f3ecd4;
+  --brand-ink: #14361f;
+  --brand-paper: #fbf6e6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-dark: var(--brand-green-dark);
+  --color-brand-green-darker: var(--brand-green-darker);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-cream-soft: var(--brand-cream-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-paper: var(--brand-paper);
+  --font-sans: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Staggered green-brick wall, cream mortar — used on the page chrome */
+.brick-bg {
+  position: relative;
+  background-color: #1f6b3a;
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='200' height='80' viewBox='0 0 200 80'>\
+  <rect width='200' height='80' fill='%23ede4c8'/>\
+  <g fill='%231f6b3a'>\
+    <rect x='4' y='4' width='90' height='32'/>\
+    <rect x='104' y='4' width='90' height='32'/>\
+    <rect x='-46' y='44' width='90' height='32'/>\
+    <rect x='54' y='44' width='90' height='32'/>\
+    <rect x='154' y='44' width='90' height='32'/>\
+  </g>\
+  <g fill='%23ffffff' opacity='0.08'>\
+    <rect x='4' y='4' width='90' height='6'/>\
+    <rect x='104' y='4' width='90' height='6'/>\
+    <rect x='-46' y='44' width='90' height='6'/>\
+    <rect x='54' y='44' width='90' height='6'/>\
+    <rect x='154' y='44' width='90' height='6'/>\
+  </g>\
+</svg>");
+  background-size: 200px 80px;
+}
+
+.brick-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.18) 0 6px, transparent 7px),
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.18) 0 5px, transparent 6px),
+    radial-gradient(circle at 22% 86%, rgba(255, 255, 255, 0.18) 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 74%, rgba(255, 255, 255, 0.18) 0 7px, transparent 8px),
+    radial-gradient(circle at 48% 42%, rgba(255, 255, 255, 0.16) 0 4px, transparent 5px);
+}
+
+/* Cream rounded panel that sits inside the brick chrome */
+.paper-panel {
+  background: var(--brand-cream);
+  border: 3px solid var(--brand-green-darker);
+  border-radius: 28px;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04) inset,
+    0 12px 30px -18px rgba(0, 0, 0, 0.25);
+}
+
+.display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hand {
+  font-family: var(--font-caveat), "Comic Sans MS", cursive;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220px) rotate(540deg);
+    opacity: 0;
   }
 }
+.animate-confetti {
+  animation: confetti-fall 1.6s ease-out forwards;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 600ms cubic-bezier(0.2, 1.2, 0.4, 1) forwards;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+.animate-float-up {
+  animation: float-up 800ms ease-out forwards;
+}
+
+/* Tiny star sprinkle — purely decorative */
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 8% 22%, white 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 16%, white 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 18% 84%, white 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 78%, white 0 2.5px, transparent 3.5px);
+  opacity: 0.6;
 }
